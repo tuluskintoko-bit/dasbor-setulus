@@ -1,0 +1,13 @@
+# /etc/caddy/Caddyfile
+# Ganti dasbor.contoh.com dengan domain Anda (sama dengan DOMAIN di .env).
+# Caddy otomatis mengambil dan memperpanjang sertifikat HTTPS.
+dasbor.contoh.com {
+	encode gzip
+	request_body {
+		max_size 1MB
+	}
+	reverse_proxy 127.0.0.1:3000
+	log {
+		output file /var/log/caddy/dasbor.log
+	}
+}
