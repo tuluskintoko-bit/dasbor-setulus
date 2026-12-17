@@ -1,0 +1,29 @@
+# /etc/systemd/system/dasbor.service
+[Unit]
+Description=Dasboard Setulus Signature
+After=network.target
+
+[Service]
+Type=simple
+User=dasbor
+Group=dasbor
+WorkingDirectory=/opt/dasbor
+ExecStart=/usr/bin/node /opt/dasbor/server.js
+Environment=NODE_ENV=production
+Restart=on-failure
+RestartSec=5
+
+# Pengamanan
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/dasbor
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target
